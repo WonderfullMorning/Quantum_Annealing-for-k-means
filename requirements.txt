@@ -1,0 +1,30 @@
+# Balanced k-means with quantum annealing
+# Python 3.12 (OpenJij could not be installed on 3.15 on Windows)
+#
+# Install:
+#   1. PyTorch with CUDA first (the plain "pip install torch" is CPU-only).
+#      Get the command for your CUDA version from https://pytorch.org/get-started/locally/
+#      This project used torch 2.15.0+cu132:
+#        pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
+#   2. Everything else:
+#        pip install -r requirements.txt
+#   3. For real D-Wave runs, connect your Leap account once:
+#        dwave setup --auth
+#
+# Versions below are the ones this project was run with.
+
+# Core
+numpy==2.5.5
+scipy==1.18.1          # exact optimum (linear_sum_assignment)
+matplotlib==3.11.2     # cluster plots
+
+# CPU simulated quantum annealing (code.py)
+openjij==0.12.2
+dimod==0.12.22
+
+# D-Wave: real QPU / hybrid runs (code_dwave.py) and embedding for the
+# QPU simulator (code_qpu_sim.py: minorminer, dwave-networkx)
+dwave-ocean-sdk==9.5.0
+
+# GPU scripts (code_gpu.py, code_sqa_gpu.py, code_qpu_sim.py) - see step 1 above
+# torch==2.15.0

@@ -111,19 +111,15 @@ Python **3.12** is used, because OpenJij has no prebuilt Windows packages for
 Python 3.15. The virtual environment lives one folder up (`..\.venv`) and is
 not part of the repository.
 
+Create the venv, then install PyTorch with **CUDA** first (a plain
+`pip install torch` gives the CPU-only build). Get the command for your CUDA
+version from [pytorch.org/get-started/locally](https://pytorch.org/get-started/locally/).
+This project used CUDA 13.2:
+
 ```powershell
 py -3.12 -m venv ..\.venv
-..\.venv\Scripts\python.exe -m pip install numpy scipy matplotlib openjij dimod
-..\.venv\Scripts\python.exe -m pip install dwave-ocean-sdk
-```
-
-PyTorch must be the **CUDA build** for the GPU scripts. Get the install
-command for your CUDA version from
-[pytorch.org/get-started/locally](https://pytorch.org/get-started/locally/).
-It looks like:
-
-```powershell
-..\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cuXXX
+..\.venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
+..\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 For the real D-Wave runs, connect your Leap account once. The token is
